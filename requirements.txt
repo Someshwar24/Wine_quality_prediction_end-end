@@ -1,0 +1,14 @@
+scikit-learn
+pandas
+numpy
+mlflow
+Flask
+matplotlib
+pyYAML
+pytest
+joblib
+tqdm
+ensure
+types-pyYAML
+python-box
+Flask-Cors
