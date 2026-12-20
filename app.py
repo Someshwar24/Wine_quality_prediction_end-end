@@ -1,5 +1,5 @@
 import subprocess
-
+import sys
 from flask import Flask,render_template,jsonify,request
 import os
 import numpy as np
@@ -35,7 +35,7 @@ def index():
             sulphates = float(request.form.get('sulphates'))
             alcohol = float(request.form.get('alcohol'))
 
-            data = np.array[
+            data = np.array([
                 fixed_acidity,
                 volatile_acidity,
                 citric_acid,
@@ -47,7 +47,7 @@ def index():
                 pH,
                 sulphates,
                 alcohol
-            ].reshape(1,-1)
+            ]).reshape(1,-1)
 
             prediction = PredictionPipeline().predict(data)
 
