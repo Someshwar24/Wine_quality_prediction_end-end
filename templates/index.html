@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wine Quality Prediction</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #7b263a;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #333;
+        }
+
+        input {
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            width: 100%;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #7b263a;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+            line-height: 1.5;
+        }
+
+        .range {
+            color: #7b263a;
+            font-weight: bold;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #7b263a;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #571a29;
+        }
+
+        .note {
+            background: #fff6e5;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 20px;
+            color: #684b16;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Wine Quality Prediction</h1>
+
+    <p class="subtitle">
+        Enter the chemical properties of wine to predict its quality.
+    </p>
+
+    <form action="/predict" method="POST">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Fixed Acidity</label>
+                <input type="number" name="fixed_acidity"
+                       min="3.8" max="15.9" step="any"
+                       placeholder="Example: 7.4" required>
+                <span class="hint">
+                    Non-volatile acids in wine.
+                    <span class="range">Range: 3.8–15.9 g/dm³</span>
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label>Volatile Acidity</label>
+                <input type="number" name="volatile_acidity"
+                       min="0.08" max="1.58" step="any"
+                       placeholder="Example: 0.70" required>
+                <span class="hint">
+                    Acidity associated with vinegar-like taste.
+                    <span class="range">Range: 0.08–1.58 g/dm³</span>
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label>Citric Acid</label>
+                <input type="number" name="citric_acid"
+                       min="0" max="1" step="any"
+                       placeholder="Example: 0.00" required>
+                <span class="hint">
+                    Citric acid present in wine.
+                    <span class="range">Range: 0–1.00 g/dm³</span>
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label>Residual Sugar</label>
+                <input type="number" name="residual_sugar"
+                       min="0.6" max="65.8" step="any"
+                       placeholder="Example: 1.9" required>
+                <span class="hint">
+                    Sugar remaining after fermentation.
+                    <span class="range">Range: 0.6–65.8 g/dm³</span>
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label>Chlorides</label>
+                <input type="number" name="chlorides"
+                       min="0.009" max="0.611" step="any"
+                       placeholder="Example: 0.076" required>
+                <span class="hint">
+                    Salt content in wine.
+                    <span class="range">Range: 0.009–0.611 g/dm³</span>
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label>Free Sulfur Dioxide</label>
+                <input type="number" name="free_sulfur_dioxide"
+                       min="1" max="289" step="any"
+                       placeholder="Example: 11" required>
+                <span class="hint">
+                    Free SO₂ available in wine.
+                    <span class="range">Range: 1–289 mg/dm³</span>
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label>Total Sulfur Dioxide</label>
+                <input type="number" name="total_sulfur_dioxide"
+                       min="6" max="440" step="any"
+                       placeholder="Example: 34" required>
+                <span class="hint">
+                    Total free and bound SO₂.
+                    <span class="range">Range: 6–440 mg/dm³</span>
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label>Density</label>
+                <input type="number" name="density"
+                       min="0.987" max="1.039" step="any"
+                       placeholder="Example: 0.9978" required>
+                <span class="hint">
+                    Density of the wine.
+                    <span class="range">Range: 0.987–1.039 g/cm³</span>
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label>pH</label>
+                <input type="number" name="pH"
+                       min="2.72" max="4.01" step="any"
+                       placeholder="Example: 3.51" required>
+                <span class="hint">
+                    Acidity or alkalinity measurement.
+                    <span class="range">Range: 2.72–4.01</span>
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label>Sulphates</label>
+                <input type="number" name="sulphates"
+                       min="0.22" max="2.0" step="any"
+                       placeholder="Example: 0.56" required>
+                <span class="hint">
+                    Sulphate content in wine.
+                    <span class="range">Range: 0.22–2.00 g/dm³</span>
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label>Alcohol</label>
+                <input type="number" name="alcohol"
+                       min="8" max="14.9" step="any"
+                       placeholder="Example: 9.4" required>
+                <span class="hint">
+                    Alcohol percentage by volume.
+                    <span class="range">Range: 8–14.9%</span>
+                </span>
+            </div>
+
+        </div>
+
+        <div class="note">
+            <strong>Note:</strong> These are approximate ranges observed
+            in the UCI Wine Quality dataset. Enter values based on
+            actual wine measurements whenever possible.
+        </div>
+
+        <button type="submit">Predict Wine Quality</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
