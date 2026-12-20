@@ -82,3 +82,22 @@ Connection: close
 [2026-12-18 22:41:56,438]: INFO: main :>>>>>>> stage Data Ingestion Stage completed <<<<<<
 
 x===============x]
+[2026-12-20 10:41:34,064]: INFO: main :>>>>>>> stage Data Ingestion Stage started <<<<<<]
+[2026-12-20 10:41:34,064]: INFO: common :yaml_file: config\config.yaml loaded successfully]
+[2026-12-20 10:41:34,064]: INFO: common :yaml_file: params.yaml loaded successfully]
+[2026-12-20 10:41:34,082]: INFO: common :yaml_file: schema.yaml loaded successfully]
+[2026-12-20 10:41:34,083]: INFO: common :Created directory at: artifacts]
+[2026-12-20 10:41:34,084]: INFO: common :Created directory at: artifacts/data_ingestion]
+[2026-12-20 10:41:34,085]: INFO: data_ingestion :File already exists]
+[2026-12-20 10:41:34,107]: INFO: main :>>>>>>> stage Data Ingestion Stage completed <<<<<<
+
+x===============x]
+[2026-12-20 10:41:34,107]: INFO: main :>>>>>>> stage Data Validation Stage started <<<<<<]
+[2026-12-20 10:41:34,107]: INFO: common :yaml_file: config\config.yaml loaded successfully]
+[2026-12-20 10:41:34,107]: INFO: common :yaml_file: params.yaml loaded successfully]
+[2026-12-20 10:41:34,107]: INFO: common :yaml_file: schema.yaml loaded successfully]
+[2026-12-20 10:41:34,107]: INFO: common :Created directory at: artifacts]
+[2026-12-20 10:41:34,120]: INFO: common :Created directory at: artifacts/data_validation]
+[2026-12-20 10:41:34,142]: INFO: main :>>>>>>> stage Data Validation Stage completed <<<<<<
+
+x===============x]
