@@ -4,7 +4,7 @@ from src.DataScience import logger
 
 STAGE_NAME = "Data Validation Stage"
 
-class DataValidaitonTrainingPipeline:
+class DataValidationTrainingPipeline:
     def __init__(self):
         pass
 
@@ -30,7 +30,7 @@ if __name__ == '__main__':
             f">>>>>>> stage {STAGE_NAME} started <<<<<<"
         )
 
-        obj = DataValidaitonTrainingPipeline()
+        obj = DataValidationTrainingPipeline()
         obj.initiate_data_validation()
 
         logger.info(
