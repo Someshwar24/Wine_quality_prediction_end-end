@@ -37,7 +37,7 @@ class ModelEvaluation():
 
             (rmse,r2,mae) = self.model_evaluation(y_test,predicted_qualities)
 
-            scores = ({"rmse" : {rmse}, "mae" : {mae}, "r2_score" : {r2}})
+            scores = ({"rmse" : rmse, "mae" : mae, "r2_score" : r2})
 
             save_json(path=Path(self.config.metric_file_name),data=scores)
 

@@ -17,20 +17,17 @@ class DataValidation:
 
             all_schema = self.config.all_schema.keys()
 
+            validation_status = True
+
             for col in all_cols:
                 if col not in all_schema:
                     validation_status = False
-                    with open(self.config.STATUS_FILE, 'w') as f:
-                        f.write(
-                            f"Validation status: {validation_status}"
-                        )
-
-                else:
-                    validation_status = True
-                    with open(self.config.STATUS_FILE, 'w') as f:
-                        f.write(
-                            f"Validation status: {validation_status}"
-                        )
+                    logger.error(f"Unexpected column: {col}")
+                    
+            with open(self.config.STATUS_FILE, 'w') as f:
+                f.write(
+                    f"Validation status: {validation_status}"
+                )
 
             return validation_status
 
