@@ -29,3 +29,12 @@ class ModelTrainerConfig():
     alpha : float
     l1_ratio : float
     target_column : int
+
+@dataclass
+class ModelEvalutionConfig():
+    root_dir : Path
+    test_data_path : Path
+    model_path : Path
+    all_params : dict
+    metric_file_name : Path
+    target_column : int

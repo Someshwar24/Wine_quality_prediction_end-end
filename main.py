@@ -3,6 +3,7 @@ from src.DataScience.pipeline.data_ingestion_pipeline import DataIngestionTraini
 from src.DataScience.pipeline.data_validation_pipeline import DataValidationTrainingPipeline
 from src.DataScience.pipeline.data_transformation_pipeline import DataTransformationPipeline
 from src.DataScience.pipeline.model_training_pipeline import ModelTrainingPipeline
+from src.DataScience.pipeline.model_evaluation import ModelEvaluationPipeline
 
 STAGE_NAME = "Data Ingestion Stage"
 try:
@@ -63,6 +64,23 @@ try:
 
         data_transformation = ModelTrainingPipeline()
         data_transformation.model_training()
+
+        logger.info(
+            f">>>>>>> stage {STAGE_NAME} completed <<<<<<\n\nx===============x"
+        )
+
+except Exception as e:
+    logger.exception(e)
+    raise e
+
+STAGE_NAME = "Model Evaluation Stage"
+try:
+        logger.info(
+            f">>>>>>> stage {STAGE_NAME} started <<<<<<"
+        )
+
+        model_evaluation = ModelEvaluationPipeline()
+        model_evaluation.model_evaluation()
 
         logger.info(
             f">>>>>>> stage {STAGE_NAME} completed <<<<<<\n\nx===============x"

@@ -1,6 +1,6 @@
 from src.DataScience.constants import *
-from src.DataScience.utils.common import read_yaml, create_directories
-from src.DataScience.entity.config_entity import (DataIngestionConfig,DataValidationConfig,DataTransformationConfig,ModelTrainerConfig)
+from src.DataScience.utils.common import read_yaml, create_directories, save_json
+from src.DataScience.entity.config_entity import (DataIngestionConfig,DataValidationConfig,DataTransformationConfig,ModelTrainerConfig,ModelEvalutionConfig)
 
 
 class ConfigurationManager:
@@ -82,3 +82,22 @@ class ConfigurationManager:
                 )
         
                 return model_trainer_config
+
+    def get_model_evaluation(self) -> ModelEvalutionConfig:
+                
+                    config = self.config.model_evaluation
+                    params = self.params.ElasticNet
+                    schema = self.schema.TARGET_COLUMN
+    
+                    create_directories([config.root_dir])
+            
+                    model_evaluator_config = ModelEvalutionConfig(
+                        root_dir=config.root_dir,
+                        test_data_path=config.test_data_path,
+                        model_path=config.model_path,
+                        all_params= params,
+                        metric_file_name=config.metric_file_name,
+                        target_column=schema.number,
+                    )
+            
+                    return model_evaluator_config

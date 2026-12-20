@@ -18,7 +18,7 @@ class ModelTrainingPipeline:
                     config=model_training_config
                 )
 
-                model_training.model_training
+                model_training.model_training()
 
             except Exception as e:
                 raise e
